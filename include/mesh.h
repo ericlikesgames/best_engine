@@ -13,36 +13,44 @@ struct obj {
 
 };
 
+struct RenderTri {
+    int a, b, c;
+    float avgZ;
+    Color color;
+};
+
 Vec3 addPos(Vec3 p, Vec3 pos) {
     return {p.x + pos.x,p.y + pos.y,p.z + pos.z};
 }
 
 void drawMesh(obj &obj, Cam cam, float fov) {
-    std::vector<Vec3> wp;
-    for (Vec3 p  : obj.points) {
-        wp.push_back(addPos(p, obj.pos));
+   int nPoints = (int)obj.points.size();
+    std::vector<Vec3> cp(nPoints);
+    std::vector<Vector2> sp(nPoints);
 
-    }
-    for (int i = 0; i < obj.triangles.size(); i++) {
-        for ( int j = i + 1;j < obj.triangles.size(); j++) {
-            float z1 = toCameraSpace(wp[obj.triangles[i].a], cam).z
-                     + toCameraSpace(wp[obj.triangles[i].b], cam).z
-                     + toCameraSpace(wp[obj.triangles[i].c], cam).z;
-            float z2 = toCameraSpace(wp[obj.triangles[j].a], cam).z
-                     + toCameraSpace(wp[obj.triangles[j].b], cam).z
-                     + toCameraSpace(wp[obj.triangles[j].c], cam).z;
-            if (z1 < z2) {
-                std::swap(obj.triangles[i], obj.triangles[j]);
+    for (int i = 0; i < nPoints; i++) {
+        Vec3 wp = addPos(obj.points[i], obj.pos);
+            cp[i] = toCameraSpace(wp, cam);
+            if (cp[i].z > 0.2f) {
+                sp[i] = project(wp, cam,fov);
             }
+        std::vector<RenderTri> visible;
+        visible.reserve(obj.triangles.size());
+
+        for (const Triangle& t : obj.triangles  ) {
+            if (cp[t.a].z <= 0.2f || cp[t.b].z <= 0.2f || cp[t.c].z <= 0.2f) {
+                continue;
             }
+            Vector2 p1 = sp[t.a];
+            Vector2 p2 = sp[t.b];
+            Vector2 p3 = sp[t.c];
+
+            float cross = (p2.x - p1.x) * (p3.y - p1.y) - (p2.y - p1.y) * (p3.x - p1.x);
+            if (cross >= 0.0f) continue;
+
+            float avgZ = cp[t.a].z + cp[t.b].z + cp[t.c].z;
+            visible.push_back({t.a, t.b, t.c, avgZ, t.color});
+
         }
-    for (const Triangle& t : obj.triangles) {
-        if (toCameraSpace(wp[t.a], cam).z <= 0.2f ||
-            toCameraSpace(wp[t.b], cam).z <= 0.2f ||
-            toCameraSpace(wp[t.c], cam).z <= 0.2f) {
-            continue;
-            }
-
-        DrawTriangle(project(wp[t.a], cam, fov), project(wp[t.b], cam, fov), project(wp[t.c], cam, fov), t.color);
     }
-    }
+}
