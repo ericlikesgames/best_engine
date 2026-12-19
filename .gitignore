@@ -1,11 +1,10 @@
 # Prerequisites
 *.d
 
-# Compiled Object files
+# Compiled Object files (ohne *.obj, damit deine 3D-Modelle hochgeladen werden!)
 *.slo
 *.lo
 *.o
-*.obj
 
 # Precompiled Headers
 *.gch
@@ -66,3 +65,7 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# CLion & macOS
+.idea/
+.DS_Store
