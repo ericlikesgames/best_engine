@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 include(FetchContent)
 
-# 1. raylib herunterladen
+# 1. Fetch and build raylib
 set(RAYLIB_URL "https://github.com")
 string(APPEND RAYLIB_URL "/raysan5/raylib/archive/refs/tags/5.5.tar.gz")
 
@@ -16,7 +16,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-# 2. raygui herunterladen
+# 2. Fetch and build raygui
 set(RAYGUI_URL "https://github.com")
 string(APPEND RAYGUI_URL "/raysan5/raygui/archive/refs/tags/4.0.tar.gz")
 
@@ -27,7 +27,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raygui)
 
-# Hauptprogramm: Deine 3D-Engine!
+# 3. Main executable: 3D Engine
 add_executable(triangles
         main.cpp
         include/triangles_functions.h
