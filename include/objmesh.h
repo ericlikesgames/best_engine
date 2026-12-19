@@ -1,3 +1,6 @@
+// Wavefront .obj and .mtl loader
+
+
 #pragma once
 #include <fstream>
 #include <sstream>
@@ -32,7 +35,7 @@ map<string, Color> loadMtl(string filename) {
             }
         }
     }
-    return farben; // <--- DIESES return verhindert SIGILL!
+    return farben;
 }
 
 obj loadObj(string objPath, string mtlPath, Vec3 pos) {

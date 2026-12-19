@@ -1,3 +1,6 @@
+// Core 3D vector, triangle, and mesh structures
+
+
 #pragma once
 #include<vector>
 #include "cam.h"

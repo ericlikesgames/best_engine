@@ -1,3 +1,6 @@
+// Camera state, projection, and 3D line helpers
+
+
 #pragma once
 #include "triangles_functions.h"
 

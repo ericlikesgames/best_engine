@@ -1,3 +1,7 @@
+ // Math transforms, grid rendering, and scene drawing utilities
+
+
+
 #pragma once
 #include <cmath>
 #include "raylib.h"
