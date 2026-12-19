@@ -50,22 +50,12 @@ int main() {
             {4, 1, 5, ORANGE}, {4, 0, 1, ORANGE},
             {3, 6, 2, PURPLE}, {3, 7, 6, PURPLE}
         },
-        { 0.0f, 0.0f, 0.0f }
+        { -3.5f, 0.0f, 0.0f }
     };
 
     InitWindow(1500, 1200, "Best Engine - 3D Renderer");
     SetTargetFPS(60);
     DisableCursor();
-
-    // Load external .obj and .mtl model
-    obj customModel = loadObj(
-        "model/model.obj",
-        "model/model.mtl",
-        {0.0f, 0.0f, 4.0f}
-    );
-
-    TraceLog(LOG_INFO, "MODEL CHECK -> Vertices: %i | Triangles: %i",
-             (int)customModel.points.size(), (int)customModel.triangles.size());
 
     while (!WindowShouldClose()) {
         // Optional cube auto-rotation
@@ -132,7 +122,7 @@ int main() {
         drawGrid(cam, fov);
 
         // Collect scene objects and sort back-to-front (Painter's Algorithm)
-        std::vector<obj> scene = { cube, pyramid, customModel };
+        std::vector<obj> scene = { cube, pyramid };
         std::sort(scene.begin(), scene.end(), [&](const obj& a, const obj& b) {
             return toCameraSpace(a.pos, cam).z > toCameraSpace(b.pos, cam).z;
         });
@@ -140,7 +130,7 @@ int main() {
         // Render meshes and optional debug hitboxes
         for (obj& o : scene) {
             drawMesh(o, cam, fov);
-            if (showHitbox) {
+            if (showHitbox && !o.points.empty()) {
                 drawHitbox(gethitbox(o), cam, fov);
             }
         }
