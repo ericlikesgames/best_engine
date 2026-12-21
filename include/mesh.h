@@ -33,7 +33,7 @@ void drawMesh(obj &obj, Cam cam, float fov) {
         if (cp[i].z > 0.2f) {
             sp[i] = project(wp, cam, fov);
         }
-    } // <-- Diese Klammer schliesst die erste Schleife sauber ab!
+    } 
 
     // 2. Filter visible front-facing triangles
     std::vector<RenderTri> visible;
