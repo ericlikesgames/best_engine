@@ -36,28 +36,29 @@ void ApplyModernUnityTheme() {
     ImVec4* c = s.Colors;
     c[ImGuiCol_Text]                 = ImVec4(0.88f, 0.89f, 0.91f, 1.00f);
     c[ImGuiCol_TextDisabled]         = ImVec4(0.50f, 0.52f, 0.55f, 1.00f);
-    c[ImGuiCol_WindowBg]             = ImVec4(0.15f, 0.15f, 0.16f, 1.00f); // Ruhiges Dunkelgrau
+    c[ImGuiCol_WindowBg]             = ImVec4(0.15f, 0.15f, 0.16f, 1.00f); // Calm dark gray
     c[ImGuiCol_ChildBg]              = ImVec4(0.12f, 0.12f, 0.13f, 1.00f);
     c[ImGuiCol_Border]               = ImVec4(0.08f, 0.08f, 0.09f, 1.00f);
-    c[ImGuiCol_FrameBg]              = ImVec4(0.10f, 0.10f, 0.11f, 1.00f); // Eingabefelder
+    c[ImGuiCol_FrameBg]              = ImVec4(0.10f, 0.10f, 0.11f, 1.00f); // Input fields
     c[ImGuiCol_FrameBgHovered]       = ImVec4(0.18f, 0.19f, 0.21f, 1.00f);
     c[ImGuiCol_FrameBgActive]        = ImVec4(0.22f, 0.23f, 0.26f, 1.00f);
-    c[ImGuiCol_TitleBg]              = ImVec4(0.11f, 0.11f, 0.12f, 1.00f); // Panel-Titelzeile
+    c[ImGuiCol_TitleBg]              = ImVec4(0.11f, 0.11f, 0.12f, 1.00f); // Panel title bar
     c[ImGuiCol_TitleBgActive]        = ImVec4(0.11f, 0.11f, 0.12f, 1.00f);
     c[ImGuiCol_ScrollbarBg]          = ImVec4(0.11f, 0.11f, 0.12f, 1.00f);
     c[ImGuiCol_ScrollbarGrab]        = ImVec4(0.26f, 0.27f, 0.29f, 1.00f);
-    c[ImGuiCol_CheckMark]            = ImVec4(0.26f, 0.59f, 0.98f, 1.00f); // Dezent-Blau
+    c[ImGuiCol_CheckMark]            = ImVec4(0.26f, 0.59f, 0.98f, 1.00f); // Subtle blue accent
     c[ImGuiCol_SliderGrab]           = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
     c[ImGuiCol_SliderGrabActive]     = ImVec4(0.36f, 0.66f, 1.00f, 1.00f);
     c[ImGuiCol_Button]               = ImVec4(0.21f, 0.22f, 0.24f, 1.00f);
     c[ImGuiCol_ButtonHovered]        = ImVec4(0.28f, 0.29f, 0.32f, 1.00f);
     c[ImGuiCol_ButtonActive]         = ImVec4(0.22f, 0.49f, 0.82f, 1.00f);
-    c[ImGuiCol_Header]               = ImVec4(0.20f, 0.42f, 0.68f, 0.85f); // Auswahl-Balken
+    c[ImGuiCol_Header]               = ImVec4(0.20f, 0.42f, 0.68f, 0.85f); // Selection highlight
     c[ImGuiCol_HeaderHovered]        = ImVec4(0.24f, 0.48f, 0.76f, 0.90f);
     c[ImGuiCol_HeaderActive]         = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
     c[ImGuiCol_Separator]            = ImVec4(0.22f, 0.23f, 0.25f, 1.00f);
 }
 
+// Helper to create a built-in cube mesh
 obj CreateCube(Vec3 pos) {
     return {
         {
@@ -76,6 +77,7 @@ obj CreateCube(Vec3 pos) {
     };
 }
 
+// Helper to create a built-in pyramid mesh
 obj CreatePyramid(Vec3 pos) {
     return {
         {
@@ -110,7 +112,7 @@ int main() {
     bool showCodeEditor = false;
     std::string openedFilePath = "";
     char fileBuffer[32768] = "";
-    std::string terminalLog = "[Prism Engine] Ready. Press TAB to lock/unlock mouse.";
+    std::string terminalLog = "[Prism Engine] Ready. Press TAB to lock/unlock cursor.";
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(1500, 1000, "Prism Engine");
@@ -137,11 +139,13 @@ int main() {
         int sceneH = (int)((screenH - toolbarH) * 0.68f);
         int sceneX = (screenW - sceneW) / 2;
 
+        // Resize the off-screen render texture dynamically when the window changes size
         if (sceneW > 0 && sceneH > 0 && (sceneW != viewport.texture.width || sceneH != viewport.texture.height)) {
             UnloadRenderTexture(viewport);
             viewport = LoadRenderTexture(sceneW, sceneH);
         }
 
+        // Optional rotation on the first scene object while playing
         if (isPlaying && autorotate && !scene.empty()) {
             for (Vec3 &p : scene[0].points) {
                 p = rotateY(p, 0.02f);
@@ -149,6 +153,7 @@ int main() {
             }
         }
 
+        // First-person camera movement and mouse look (only when cursor is locked)
         if (IsCursorHidden()) {
             float speed = 0.08f;
             if (IsKeyDown(KEY_LEFT_SHIFT)) speed += 0.03f;
@@ -163,11 +168,13 @@ int main() {
             cam.pitch -= mouseDelta.y * sensitivity;
         }
 
+        // Toggle cursor lock to interact with editor panels
         if (IsKeyPressed(KEY_TAB)) {
             if (IsCursorHidden()) EnableCursor();
             else DisableCursor();
         }
 
+        // Jump and gravity physics while simulation is playing
         if (isPlaying) {
             if (IsKeyPressed(KEY_SPACE) && cam.isGrounded) {
                 cam.isGrounded = false;
@@ -178,9 +185,9 @@ int main() {
             if (cam.y > 0.0f) { cam.y = 0.0f; cam.velocityY = 0.0f; cam.isGrounded = true; }
         }
 
-        // 1. Render 3D Scene
+        // 1. Render 3D scene onto the off-screen viewport texture
         BeginTextureMode(viewport);
-            ClearBackground({18, 19, 21, 255}); // Edles Anthrazit statt hartem Schwarz
+            ClearBackground({18, 19, 21, 255}); // Dark charcoal viewport background
             drawGrid(cam, fov);
 
             std::vector<int> drawOrder(scene.size());
@@ -197,12 +204,12 @@ int main() {
             }
         EndTextureMode();
 
-        // 2. Render Clean Unity-Style Editor UI
+        // 2. Render Editor UI
         BeginDrawing();
             ClearBackground({24, 24, 26, 255});
             rlImGuiBegin();
 
-            // --- TOP TOOLBAR (Unity Play/Pause Bar) ---
+            // --- TOP TOOLBAR (Play / Pause / Camera Reset) ---
             SetNextWindowPos(ImVec2(0.0f, 0.0f), ImGuiCond_Always);
             SetNextWindowSize(ImVec2((float)screenW, toolbarH), ImGuiCond_Always);
             PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10, 5));
@@ -221,7 +228,7 @@ int main() {
             End();
             PopStyleVar();
 
-            // --- LEFT PANEL: Hierarchy & Files ---
+            // --- LEFT PANEL: Hierarchy & Project Files ---
             SetNextWindowPos(ImVec2(0.0f, toolbarH), ImGuiCond_Always);
             SetNextWindowSize(ImVec2((float)sceneX, (float)sceneH), ImGuiCond_Always);
             Begin("Hierarchy", nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
@@ -237,6 +244,7 @@ int main() {
                 Spacing(); Spacing();
                 Separator();
                 Spacing();
+
                 TextDisabled("PROJECT FILES");
                 Spacing();
                 if (fs::exists(".")) {
