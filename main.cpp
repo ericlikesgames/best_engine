@@ -87,7 +87,7 @@ int main() {
 
         // 1. Render 3D Scene
         BeginTextureMode(viewport);
-            ClearBackground({18, 19, 21, 255});
+        ClearBackground({55, 57, 62, 255});
             drawGrid(cam, editor.fov);
 
             std::vector<int> drawOrder(scene.size());
@@ -105,12 +105,14 @@ int main() {
         EndTextureMode();
 
         // 2. Render Editor UI
+        // 2. Render Editor UI
         BeginDrawing();
-            ClearBackground({24, 24, 26, 255});
-            rlImGuiBegin();
-            DrawEditorUI(editor, scene, sceneNames, cam, viewport, sceneX, sceneW, sceneH, toolbarH);
-            rlImGuiEnd();
+        ClearBackground({68, 71, 78, 255}); // Helles Studio-Grau für deutliche Trennlinien
+        rlImGuiBegin();
+        DrawEditorUI(editor, scene, sceneNames, cam, viewport, sceneX, sceneW, sceneH, toolbarH);
+        rlImGuiEnd();
         EndDrawing();
+
     }
 
     UnloadRenderTexture(viewport);

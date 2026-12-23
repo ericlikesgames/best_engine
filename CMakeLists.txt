@@ -40,6 +40,20 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(rlimgui)
 
+# 4. Portable File Dialogs (native macOS Finder / Windows Explorer)
+set(PFD_REPO "https://github.com")
+string(APPEND PFD_REPO "/samhocevar/portable-file-dialogs.git")
+
+FetchContent_Declare(
+        pfd
+        GIT_REPOSITORY ${PFD_REPO}
+        GIT_TAG main
+        GIT_SHALLOW TRUE
+        SOURCE_SUBDIR none
+)
+FetchContent_MakeAvailable(pfd)
+
+
 # 4. Main executable: Prism Engine + Editor (as macOS Desktop App)
 add_executable(BestEngine MACOSX_BUNDLE
         main.cpp
@@ -61,8 +75,10 @@ add_executable(BestEngine MACOSX_BUNDLE
 target_include_directories(BestEngine PRIVATE
         ${imgui_SOURCE_DIR}
         ${rlimgui_SOURCE_DIR}
+        ${pfd_SOURCE_DIR}
         include
 )
+
 
 target_link_libraries(BestEngine PRIVATE raylib)
 

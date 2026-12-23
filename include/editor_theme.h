@@ -9,6 +9,8 @@ void ApplyEditorTheme() {
     s.GrabRounding      = 4.0f;
     s.PopupRounding     = 6.0f;
     s.ScrollbarRounding = 6.0f;
+    s.WindowRounding    = 0.0f;
+
 
     s.WindowPadding     = ImVec2(12.0f, 10.0f);
     s.FramePadding      = ImVec2(8.0f, 5.0f);
