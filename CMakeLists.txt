@@ -16,7 +16,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-# 2. Fetch Dear ImGui (docking branch for Unity-style panels)
+# 2. Fetch Dear ImGui (docking branch)
 set(IMGUI_REPO "https://github.com")
 string(APPEND IMGUI_REPO "/ocornut/imgui.git")
 
@@ -40,7 +40,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(rlimgui)
 
-# 4. Main executable: 3D Engine + Editor (as macOS Desktop App)
+# 4. Main executable: Prism Engine + Editor (as macOS Desktop App)
 add_executable(BestEngine MACOSX_BUNDLE
         main.cpp
         include/triangles_functions.h
@@ -48,6 +48,9 @@ add_executable(BestEngine MACOSX_BUNDLE
         include/mesh.h
         include/objmesh.h
         include/hitbox.h
+        include/primitives.h
+        include/editor_theme.h
+        include/editor_ui.h
         ${imgui_SOURCE_DIR}/imgui.cpp
         ${imgui_SOURCE_DIR}/imgui_draw.cpp
         ${imgui_SOURCE_DIR}/imgui_tables.cpp
